@@ -9,7 +9,7 @@ If you do not already know how to do this, refer to these links:
 
 ## Required Tools/Materials
 * Blender (version 2.9 or higher)
-* Unity (Version 2019.4.26
+* Unity (Version 2019.4.26)
 * [Dynamic Bones Scripts](https://assetstore.unity.com/packages/tools/animation/dynamic-bone-16743)
 * Zip of the DynamicSkins repository (Code->Download Zip on the main page of this repository)
 
