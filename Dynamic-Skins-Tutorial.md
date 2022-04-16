@@ -68,7 +68,7 @@ The end result should look something like this:
 
 In this example the Breast and Butt Prefabs are for Internal Modifications, The Skirt and Accessory are External Modifications. Note how they are separate from the main armature and contain both their own armature and mesh.
 
-### Import your DynamicBones
+### Import your DynamicBones Scripts
 For those with the official Unity Store copy, installing the scripts from there is as simple as navigating to the Asset Store and importing DynamicBones into the project. We only need the Scripts folder (and readme.txt if you need a reference for what the DB variables do).   
 For those with a different copy of the scripts, put them in a DynamicBones folder in your Assets folder. It should look something like this
 
@@ -78,6 +78,7 @@ Assets
  │    └─ Dynamic Bones Files
  └─ Other Files
 ```
+Note: The version of Dynamic Bones that Dynamic Skins expects is the one that contains the DynamicBoneColliderBase.cs file. If your version of Dynamic Bones does not have it, you likely have an older version of Dynamic Bones. Contact me on discord for how to make Dynamic Skins work with this or get an updated version.
 
 ### Set up your DynamicBones
 I won't go into detail about how to set up dynamic bones as there are many tutorials online for that, though I will give some notes for setting it up in the context of this specific application
