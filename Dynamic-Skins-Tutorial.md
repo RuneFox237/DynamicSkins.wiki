@@ -169,7 +169,7 @@ I'll list some common issues that I came across when working on this and how to 
 
 **1.  Model looks like a stick figure when I load it into the game:**
 
-Check the Scale in the Import settings from your modeling software to Unity. Sometimes it's set really small.
+Check the Convert Units checkbox in the Import settings of the model, try toggling it on/off and trying to build the mod again.
 
 **2. My Model isn't appearing in game:**
 
