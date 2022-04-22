@@ -88,37 +88,29 @@ I won't go into detail about how to set up dynamic bones as there are many tutor
 * The DynamicSkins Script does not support distance disable yet.
 
 ### Importing DynamicSkins
-Download and Extract the zip of this repository. You can download the zip by navigating the the [main page](https://github.com/RuneFox237/DynamicSkins) of the repository and clicking on the green code button and selecting "Download Zip"
+To import DynamicSkins you'll need to open the Unity Package Manager. On the Top Bar of Unity Navigate to Window->"Package Manager" A separate window should appear.
 
-![](https://i.imgur.com/XshoCWe.png)
+Hit the "*+*" in the top left of this window and select "Add package from Git URL". 
 
-Navigate to the Packages folder in your unity project and paste the extracted folder. You can get there by right clicking on the Packages folder in the unity project window and clicking on "Open Folder"
+![](https://i.imgur.com/HIdQ9Ju.png)
 
-![](https://i.imgur.com/C9RQKn4.png)
+Paste this into the field that appears and hit add
+`https://github.com/RuneFox237/DynamicSkins.git`
 
-Your Packages folder should look something like this:
-```
-Packages
- ├── DynamicBones-main
- │     ├─ Editor
- │     │   └ DynamicSkins Files   
- │     ├─ package.json 
- │     ├─ README.md
- │     └─ .meta files
- ├─ manifest.json
- └─ packages-lock.json
-```
+Unity will import the package. There will be errors in the console upon importing the package. This is normal and we will go over how to fix them below.
 
-Navigate to DynamicBones-main->Editor->DynamicBones~ and move both DynamicBones.asmdef and DynamicBones.asmdef.meta into the DynamicBones folder you have in Assets
-
-![](https://i.imgur.com/pszbTp5.png)
+Left Click in or on the Dynamic Bones folder in the project window and select Create->DynamicSkins->"Create DynamicBones.asmdef"
 
 Now go to the top bar of Unity and open Edit->Project Settings. Navigate to Player->"Other Settings"->"Api Compatibility" and set it to ".NET 4.X". Exit out of that window when finished
 
 ![](https://i.imgur.com/mKQxODQ.png)
 ![](https://i.imgur.com/BFzMrJV.png)
 
-Check the Console for Errors, if you hit clear and no errors re-appear then we are good to continue.
+Check the Console for Errors, if you hit clear and the only errors that show up are errors that look like the ones below then we are good to move on to the next step.
+
+* Errors that state "Could not load signature of ___ due to: Could not load file or assembly ____"
+* Errors that state "Unloading broken assembly ___, this assembly can cause crashes at runtime"
+These errors are from KEB's skinbuilder and do not cause any issues. In my testing there has usually been around 5 of them.
 
 ### Setting up DynamicSkins
 
@@ -126,19 +118,19 @@ Add the Dynamic Skin Info component to the root object of the model in your scen
 
 ![](https://i.imgur.com/OvHx5OA.png)
 
-In the Dynamic Skin Info component set the Skin Definition and Mod Info fields by either dragging them from the project window or clicking on the target next to the field and selecting them from the list that appears
+In the Dynamic Skin Info component set the Mod Info field by either dragging them from the project window or clicking on the target next to the field and selecting them from the list that appears
 
-![](https://i.imgur.com/T6eEtj8.png)
-![](https://i.imgur.com/RxGMKCO.png)
+![](https://i.imgur.com/bCaGAdS.png)
+![](https://i.imgur.com/2Zr3u7t.png)
 
 Open the Dynamic Modifications list and input the number of modifications you have. This will match the number of Prefabs and Dynamic Bones you have.
 For each Modification fill out the fields. 
 
-*Prefabs* you select from the prefabs you saved earlier in the process. You can access them by clicking on the target next to the field and selecting the assets tab in the list that appears
+*Prefabs* you select from the prefabs you saved by adding the to the *Assets* folder earlier in the process. You can access them by clicking on the target next to the field and selecting the assets tab in the list that appears
 
 ![](https://i.imgur.com/fgsqLZT.png)
 
-*Dynamic Bone* you select from the ones in the scene. You can access them by clicking on the target next to the field and selecting the scene tab in the list that appears, or you can drag them from the hierarchy onto the field.
+*Dynamic Bone* you select from the ones in the *Scene*. You can access them by clicking on the target next to the field and selecting the scene tab in the list that appears, or you can drag them from the hierarchy onto the field.
 
 ![](https://i.imgur.com/XtTgU6B.png)
 
@@ -146,7 +138,11 @@ For each Modification fill out the fields.
 
 ![](https://i.imgur.com/qDxJ2Iw.png)
 
-![](https://i.imgur.com/T1oifSr.png)
+![](https://i.imgur.com/c3Y4ZHH.png)
+
+*Skin Def* you select like the ModInfo above. By either dragging them from the project window or clicking on the target next to the field and selecting them from the list that appears.
+
+![](https://i.imgur.com/RxGMKCO.png)
 
 *Affects Base Model* is whether or not the modification is an *Internal* or *External* modification. Toggle it **ON** if your modification is **Internal** and keep it **OFF** if your modification is **External**.
 
@@ -154,16 +150,12 @@ Example Final Dynamic Skin Info
 
 ![](https://i.imgur.com/iSgvrHl.png)
 
-When you are done filling in all the fields hit "Build" in the Dynamic Skin Info. If everything works correctly you should see DynamicSkin Finished in the console. There may be a couple errors in the console.
-
-I will list the ones that can safely be ignored.
-* Errors that state "Could not load signature of ___ due to: Could not load file or assembly ____"
-* Errors that state "Unloading broken assembly ___, this assembly can cause crashes at runtime"
+When you are done filling in all the fields hit "Build" in the Dynamic Skin Info. If everything works correctly you should see DynamicSkin Finished in the console. Check for any additional errors that are different from the ones that were stated as safe above.
 
 There will also be a warning about inconsistent line endings, this can also be ignored.
 If there are any other errors, they may signify that the process did not complete correctly. You can still try and build the main skin mod but it may not work correctly.
 
-After you have built the DynamicSkin you can go back to the Mod Info for your mod and hit "Build" on that. This should build the mod dll with the dynamic skins included. Now you can import the mod into RoR2 to test and see if it works.
+After you have built the DynamicSkin you can go back to the Mod Info for your mod. Check that the Additional Resources list on the Mod Info has the prefabs from the Dynamic Modifications added to it. If not you will have to add them manually. After that is done, hit the "Build" on the Mod Info. This should build the mod dll with the dynamic skins included. Now you can import the mod into RoR2 to test and see if it works.
 
 ## Troubleshooting
 I'll list some common issues that I came across when working on this and how to fix them.
@@ -183,6 +175,8 @@ Check that you spelled the names of the prefab, parent bone, and body name corre
 This is likely caused by a mismatch between the bone order the mesh expects and what we gave it. Open the prefab of the modification that has the issue and try reordering the bones in the place where the armature splits into multiple children and trying it again.
 
 ![](https://i.imgur.com/oRErHx3.png)
+
+Also check out the page for [Common Mistakes When Using DynamicSkins]()
 
 If you come across any other issues or have some questions about DynamicSkins feel free to ask me on the Risk of Rain 2 Modding Discord. My username there is Minicooper237#4923 
 
