@@ -100,6 +100,7 @@ Paste this into the field that appears and hit add
 Unity will import the package. There will be errors in the console upon importing the package. This is normal and we will go over how to fix them below.
 
 Left Click in or on the Dynamic Bones folder in the project window and select Create->DynamicSkins->"Create DynamicBones.asmdef"
+![](https://i.imgur.com/eqmbG7x.png)
 
 Now go to the top bar of Unity and open Edit->Project Settings. Navigate to Player->"Other Settings"->"Api Compatibility" and set it to ".NET 4.X". Exit out of that window when finished
 
