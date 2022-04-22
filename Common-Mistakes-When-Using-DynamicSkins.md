@@ -15,6 +15,9 @@ There are a number of common mistakes that I've found users make when using Dyna
 - Mistake: Leaving a DynamicBones Script on the prefab
   - Solution: Leaving a dynamicbones script or any other scripts on one of the prefabs you have in the Assets folder may cause issues when the mod is loaded in-game resulting in the mod not working. You can double-click on the prefab in the assets folder to enter a prefab editor where you can remove those scripts.
 
+- Mistake: Giving DynamicBones the wrong Root
+  - Solution: There seem to have been issues with DynamicBones when users set the root to one of the base armatures bones like the head or pelvis. Instead set the root to one of the bones in the prefab's hierarchy, like it's base.
+
 
 
   
