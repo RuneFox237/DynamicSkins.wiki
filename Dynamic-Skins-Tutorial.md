@@ -10,8 +10,6 @@ If you do not already know how to do this, refer to these links:
 ## Required Tools/Materials
 * Blender (version 2.9 or higher)
 * Unity (Version 2019.4.26)
-* [Dynamic Bones Scripts](https://assetstore.unity.com/packages/tools/animation/dynamic-bone-16743)
-* Zip of the DynamicSkins repository (Code->Download Zip on the main page of this repository)
 
 ## Setting up the model in blender
 Note: I suggest you make a working skin with your mesh and the normal armature for the character you're making the skin for before attempting to make a version with Extra bones as it will make debugging your skin easier.
@@ -68,25 +66,6 @@ The end result should look something like this:
 
 In this example the Breast and Butt Prefabs are for Internal Modifications, The Skirt and Accessory are External Modifications. Note how they are separate from the main armature and contain both their own armature and mesh.
 
-### Import your DynamicBones Scripts
-For those with the official Unity Store copy, installing the scripts from there is as simple as navigating to the Asset Store and importing DynamicBones into the project. We only need the Scripts folder (and readme.txt if you need a reference for what the DB variables do).   
-For those with a different copy of the scripts, put them in a DynamicBones folder in your Assets folder. It should look something like this
-
-```
-Assets
- ├── DynamicBones
- │    └─ Dynamic Bones Files
- └─ Other Files
-```
-Note: The version of Dynamic Bones that Dynamic Skins expects is the one that contains the DynamicBoneColliderBase.cs file. If your version of Dynamic Bones does not have it, you likely have an older version of Dynamic Bones. Contact me on discord for how to make Dynamic Skins work with this or get an updated version.
-
-### Set up your DynamicBones
-I won't go into detail about how to set up dynamic bones as there are many tutorials online for that, though I will give some notes for setting it up in the context of this specific application
-
-* Add the Dynamic Bone scripts to the head of the prefab it is for, this will allow you to easily find and identify it again later.
-* The DynamicSkins Script doesn't fully support the distribution curves yet. It imports the position of the keyframes, but the weighting and tangents will likely be off
-* The DynamicSkins Script does not support distance disable yet.
-
 ### Importing DynamicSkins
 To import DynamicSkins you'll need to open the Unity Package Manager. On the Top Bar of Unity Navigate to Window->"Package Manager" A separate window should appear.
 
@@ -94,7 +73,8 @@ Hit the "*+*" in the top left of this window and select "Add package from Git UR
 
 ![](https://i.imgur.com/HIdQ9Ju.png)
 
-Paste this into the field that appears and hit add
+Paste the line below into the field that appears and hit add
+
 `https://github.com/RuneFox237/DynamicSkins.git`
 
 Unity will import the package. There will be errors in the console upon importing the package. This is normal and we will go over how to fix them below.
@@ -109,6 +89,16 @@ Check the Console for Errors, if you hit clear and the only errors that show up 
 * Errors that state "Could not load signature of ___ due to: Could not load file or assembly ____"
 * Errors that state "Unloading broken assembly ___, this assembly can cause crashes at runtime"
 These errors are from KEB's skinbuilder and do not cause any issues. In my testing there has usually been around 5 of them.
+
+### Set up your DynamicBones
+
+DynamicSkins comes with a modified version of DynamicBones. If you've used DynamicBones before it will look very familiar.
+
+I won't go into detail about how to set up dynamic bones as there are many tutorials online for that, though I will give some notes for setting it up in the context of this specific application
+
+* Add the Dynamic Bone scripts to the head of the prefab it is for, this will allow you to easily find and identify it again later.
+* The DynamicSkins Script doesn't fully support the distribution curves yet. It imports the position of the keyframes, but the weighting and tangents will likely be off
+* The DynamicSkins Script does not support distance disable yet.
 
 ### Setting up DynamicSkins
 
