@@ -45,27 +45,6 @@ Make sure your mesh has been weighted with the new bones and then export it the 
 ## Working in Unity
  Set up your skin using KEB's skinbuilder. Follow all the steps up to and including the Build step but do not test your mod. Due to the additional bones in your new armature the skin will look broken in-game until we add back in the bones using the DynamicSkinsBuilder
 
-### Setting Up the Prefabs
-You will need to create prefabs of the new bones/meshes that will be loaded into the game alongside the base model.
-Each modification only supports one prefab and one Dynamic Bone.
-
-**NOTE: Make sure to name your Prefabs something easy to find later**
-
-Drag and drop the model into the hierarchy view, right click on it and click 'unpack completely'.
-Next, we need to find the modifications we made and make them into prefabs. Each modification will require it's own prefab.
-
-For ***Internal Modifications***, the prefab should consist of just the bones that were added to the base. So just select the root of the new bones and drag it into the Project window to create a prefab. 
-
-For ***External Modifications***, right click and click 'Create Empty'. Select and drag the armature and mesh for the modification into this new object to parent them to it and drag the object into the Project window to create a prefab.
-
-**NOTE: Make sure to replace the material used by the Mesh Renderer on the mesh for these modifications with a material using the RoR2 shaders**
-
-The end result should look something like this:
-
-![](https://i.imgur.com/QLO2C4c.png)
-
-In this example the Breast and Butt Prefabs are for Internal Modifications, The Skirt and Accessory are External Modifications. Note how they are separate from the main armature and contain both their own armature and mesh.
-
 ### Importing DynamicSkins
 To import DynamicSkins you'll need to open the Unity Package Manager. On the Top Bar of Unity Navigate to Window->"Package Manager" A separate window should appear.
 
@@ -89,6 +68,27 @@ Check the Console for Errors, if you hit clear and the only errors that show up 
 * Errors that state "Could not load signature of ___ due to: Could not load file or assembly ____"
 * Errors that state "Unloading broken assembly ___, this assembly can cause crashes at runtime"
 These errors are from KEB's skinbuilder and do not cause any issues. In my testing there has usually been around 5 of them.
+
+### Setting Up the Prefabs
+You will need to create prefabs of the new bones/meshes that will be loaded into the game alongside the base model.
+Each modification only supports one prefab and one Dynamic Bone.
+
+**NOTE: Make sure to name your Prefabs something easy to find later**
+
+Drag and drop the model into the hierarchy view, right click on it and click 'unpack completely'.
+Next, we need to find the modifications we made and make them into prefabs. Each modification will require it's own prefab.
+
+For ***Internal Modifications***, the prefab should consist of just the bones that were added to the base. So just select the root of the new bones and drag it into the Project window to create a prefab. 
+
+For ***External Modifications***, right click and click 'Create Empty'. Select and drag the armature and mesh for the modification into this new object to parent them to it and drag the object into the Project window to create a prefab.
+
+**NOTE: Make sure to replace the material used by the Mesh Renderer on the mesh for these modifications with a material using the RoR2 shaders**
+
+The end result should look something like this:
+
+![](https://i.imgur.com/QLO2C4c.png)
+
+In this example the Breast and Butt Prefabs are for Internal Modifications, The Skirt and Accessory are External Modifications. Note how they are separate from the main armature and contain both their own armature and mesh.
 
 ### Set up your DynamicBones
 
