@@ -96,7 +96,7 @@ DynamicSkins comes with a modified version of DynamicBones. If you've used Dynam
 
 I won't go into detail about how to set up dynamic bones as there are many tutorials online for that, though I will give some notes for setting it up in the context of this specific application
 
-* Add the Dynamic Bone scripts to the head of the prefab it is for, this will allow you to easily find and identify it again later.
+* Add the Dynamic Bone scripts to the head of the prefab it is for, this is **required** and will allow you to easily find and identify it again later.
 * The DynamicSkins Script doesn't fully support the distribution curves yet. It imports the position of the keyframes, but the weighting and tangents will likely be off
 * The DynamicSkins Script does not support distance disable yet.
 
