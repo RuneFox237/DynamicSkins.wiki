@@ -46,17 +46,24 @@ Make sure your mesh has been weighted with the new bones and then export it the 
  Set up your skin using KEB's skinbuilder. Follow all the steps up to and including the Build step but do not test your mod. Due to the additional bones in your new armature the skin will look broken in-game until we add back in the bones using the DynamicSkinsBuilder
 
 ### Importing DynamicSkins
-To import DynamicSkins you'll need to open the Unity Package Manager. On the Top Bar of Unity Navigate to Window->"Package Manager" A separate window should appear.
+You'll need to import these two packages:
+
+`https://github.com/RuneFox237/RoRSkinBuilderExtension.git`
+
+`https://github.com/RuneFox237/DynamicSkins.git`
+
+To import these packages you'll need to open the Unity Package Manager. On the Top Bar of Unity Navigate to Window->"Package Manager" A separate window should appear.
 
 Hit the "*+*" in the top left of this window and select "Add package from Git URL". 
 
 ![](https://i.imgur.com/HIdQ9Ju.png)
 
-Paste the line below into the field that appears and hit add
+Copy and Paste each package above into the field and hit add
 
-`https://github.com/RuneFox237/DynamicSkins.git`
 
-Unity will import the package. There will be errors in the console upon importing the package. This is normal and we will go over how to fix them below.
+
+
+Unity will import the packages. There will be errors in the console upon importing the package. This is normal and we will go over how to fix them below.
 
 Go to the top bar of Unity and open Edit->Project Settings. Navigate to Player->"Other Settings"->"Api Compatibility" and set it to ".NET 4.X". Exit out of that window when finished
 
@@ -100,13 +107,19 @@ I won't go into detail about how to set up dynamic bones as there are many tutor
 * The DynamicSkins Script doesn't fully support the distribution curves yet. It imports the position of the keyframes, but the weighting and tangents will likely be off
 * The DynamicSkins Script does not support distance disable yet.
 
+
+### Setting up the Skin Builder Extension
+
+DynamicSkins relies on the skin builder extension package that you installed alongside dynamic skins and we need to set it up. Create a new Game Object in the scene heiarchy and name it something like "Skin Builder Extension". Click "Add Component" and add the Skin Builder Extension to it.
+
+Add a empty child to this Game Object and Name it something like "DynamicSkinInfo". Add a dynamic skin info component to this game object.
+
+Go back to the skin builder extension component and make sure you add the ModInfo to it. You can set the Mod Info field by either dragging them from the project window or clicking on the target next to the field and selecting them from the list that appears.
+Then add the the dynamicSkinInfo to the extensions list. We will wait on hitting the build button until we've set up the dynamicSkins component
+
 ### Setting up DynamicSkins
 
-Add the Dynamic Skin Info component to the root object of the model in your scene hierarchy.
-
-![](https://i.imgur.com/OvHx5OA.png)
-
-In the Dynamic Skin Info component set the Mod Info field by either dragging them from the project window or clicking on the target next to the field and selecting them from the list that appears
+Select the DynamicSkinInfo component and add the ModInfo to it.
 
 ![](https://i.imgur.com/bCaGAdS.png)
 ![](https://i.imgur.com/2Zr3u7t.png)
@@ -138,9 +151,11 @@ Example Final Dynamic Skin Info
 
 ![](https://i.imgur.com/iSgvrHl.png)
 
-When you are done filling in all the fields hit "Build" in the Dynamic Skin Info. If everything works correctly you should see DynamicSkin Finished in the console. Check for any additional errors that are different from the ones that were stated as safe above.
+When you are done filling in all the fields hit "Build" in the Dynamic Skin Info. If everything works correctly you should see DynamicSkin Finished in the console. Now go ahead and also hit "Build" on the SkinBuilder Extension as well.
 
-There will also be a warning about inconsistent line endings, this can also be ignored.
+Check for any additional errors that are different from the ones that were stated as safe above.
+
+There will also likely be a warning about inconsistent line endings, this can also be ignored.
 If there are any other errors, they may signify that the process did not complete correctly. You can still try and build the main skin mod but it may not work correctly.
 
 After you have built the DynamicSkin you can go back to the Mod Info for your mod. Check that the Additional Resources list on the Mod Info has the prefabs from the Dynamic Modifications added to it. If not you will have to add them manually. After that is done, hit the "Build" on the Mod Info. This should build the mod dll with the dynamic skins included. Now you can import the mod into RoR2 to test and see if it works.
