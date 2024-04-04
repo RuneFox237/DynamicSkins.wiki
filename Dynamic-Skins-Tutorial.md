@@ -45,6 +45,8 @@ Make sure your mesh has been weighted with the new bones and then export it the 
 ## Working in Unity
  Set up your skin using KEB's skinbuilder. Follow all the steps up to and including the Build step but do not test your mod. Due to the additional bones in your new armature the skin will look broken in-game until we add back in the bones using the DynamicSkinsBuilder
 
+### `Warning: due to some differences in my code and KEB's code there seems to be an issue w/ Skin Definitions that start with a lower case letter not generating code that correctly interfaces w/ KEB's code. To keep this from happening just make sure that your Skin Definitions start with an upper case letter.`
+
 ### Importing DynamicSkins
 You'll need to import these two packages:
 
@@ -179,7 +181,7 @@ This is likely caused by a mismatch between the bone order the mesh expects and 
 
 ![](https://i.imgur.com/oRErHx3.png)
 
-Also check out the page for [Common Mistakes When Using DynamicSkins]()
+Also check out the page for [Common Mistakes When Using DynamicSkins](https://github.com/RuneFox237/DynamicSkins/wiki/Common-Mistakes-When-Using-DynamicSkins)
 
 If you come across any other issues or have some questions about DynamicSkins feel free to ask me on the Risk of Rain 2 Modding Discord. My username there is Minicooper237#4923 
 
