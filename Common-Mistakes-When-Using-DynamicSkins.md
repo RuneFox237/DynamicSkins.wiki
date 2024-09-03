@@ -18,6 +18,9 @@ There are a number of common mistakes that I've found users make when using Dyna
 - Mistake: Giving DynamicBones the wrong Root
   - Solution: There seem to have been issues with DynamicBones when users set the root to one of the base armatures bones like the head or pelvis. Instead set the root to one of the bones in the prefab's hierarchy, like it's base.
 
+- Mistake: Making new objects that are not part of the Prefabs given to Dynamic Skins
+  - Solution: Don't make extra objects in your armature other than inside the prefabs you are giving to Dynamic Skins. Adding extra objects for colliders and other things can cause the script to fail when searching for these extra objects on the in-game armature as they don't exist on the in-game armature.
+
 
 
   
